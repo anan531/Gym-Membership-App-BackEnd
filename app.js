@@ -64,6 +64,60 @@ locker_number: String
     }) 
 
 
+app.post("/search-mem", async (req, res) => {
+
+    try {
+
+        const mems = await Mem.find({
+
+            $or: [
+
+                { member_id: req.body.search },
+
+                {
+                    member_name: {
+                        $regex: req.body.search,
+                        $options: "i"
+                    }
+                }
+
+            ]
+
+        });
+
+        res.json(mems);
+
+    } catch (error) {
+
+        res.json(error);
+
+    }
+
+});
+
+app.post("/delete-mem", async (req, res) => {
+
+    try {
+
+        const result = await Mem.deleteOne({
+            member_id: req.body.member_id
+        });
+
+        console.log(result);
+
+        res.json(result);
+
+    } catch (error) {
+
+        console.log(error);
+        res.json(error);
+
+    }
+
+});
+
+
+
 const Work=mongoose.model("Works",new mongoose.Schema(
 
     {
@@ -99,6 +153,57 @@ equipment_required: String
     }) 
 
 
+app.post("/search-workout", async (req, res) => {
+
+    try {
+
+        const work = await Work.find({
+
+            $or: [
+
+                { workout_id: req.body.search },
+
+                {
+                    workout_name: {
+                        $regex: req.body.search,
+                        $options: "i"
+                    }
+                }
+
+            ]
+
+        });
+
+        res.json(work);
+
+    } catch (error) {
+
+        res.json(error);
+
+    }
+
+});
+
+
+app.post("/delete-workout", async (req, res) => {
+
+    try {
+
+        const result = await Work.deleteOne({
+
+            workout_id: req.body.workout_id
+
+        });
+
+        res.json(result);
+
+    } catch (error) {
+
+        res.json(error);
+
+    }
+
+});
 
     const Trainer=mongoose.model("Trainers",new mongoose.Schema(
 
@@ -134,6 +239,59 @@ shift_timing: String
         res.json({"Status":"Success"})
 
     }) 
+
+
+app.post("/search-trainer", async (req, res) => {
+
+    try {
+
+        const trainer = await Trainer.find({
+
+            $or: [
+
+                { trainer_id: req.body.search },
+
+                {
+                    trainer_name: {
+                        $regex: req.body.search,
+                        $options: "i"
+                    }
+                }
+
+            ]
+
+        });
+
+        res.json(trainer);
+
+    } catch (error) {
+
+        res.json(error);
+
+    }
+
+});
+
+
+app.post("/delete-trainer", async (req, res) => {
+
+    try {
+
+        const result = await Trainer.deleteOne({
+
+            trainer_id: req.body.trainer_id
+
+        });
+
+        res.json(result);
+
+    } catch (error) {
+
+        res.json(error);
+
+    }
+
+});
 
     app.listen(3000, () => {
 
