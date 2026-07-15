@@ -1,0 +1,143 @@
+const express = require("express")
+const cors = require("cors")
+const mongoose = require("mongoose")
+
+const app=express()
+
+app.use(cors())
+app.use(express.json())
+
+mongoose.connect("mongodb://ananya_2004:Anyamongo@ac-owpbjf1-shard-00-00.9qx1pdq.mongodb.net:27017,ac-owpbjf1-shard-00-01.9qx1pdq.mongodb.net:27017,ac-owpbjf1-shard-00-02.9qx1pdq.mongodb.net:27017/gymdb?ssl=true&replicaSet=atlas-3dap86-shard-0&authSource=admin&appName=Cluster0").then(
+
+    () => {
+
+
+console.log("mongodb connected")
+
+    }
+
+
+).catch(
+
+(error) => {
+
+        console.log(error)
+
+}
+
+)
+
+
+const Mem=mongoose.model("Mems",new mongoose.Schema(
+
+    {
+
+
+member_id: String,
+member_name: String,
+age: String,
+gender: String,
+phone_number: String,
+email: String,
+membership_type: String,
+joining_date: String,
+expiry_date: String,
+locker_number: String
+
+    }
+ ))
+
+    app.post("/view-mems", async (req,res) => {
+
+
+        const mems=await Mem.find()
+
+        res.json(mems)
+    }
+    )
+
+    app.post("/add-mem" , async (req,res) => {
+
+        await Mem.create(req.body)
+        res.json({"Status":"Success"})
+
+    }) 
+
+
+const Work=mongoose.model("Works",new mongoose.Schema(
+
+    {
+
+
+workout_id: String,
+workout_name: String,
+workout_type: String,
+trainer_name: String,
+duration: String,
+difficulty_level: String,
+target_muscle_group: String,
+calories_burn_estimate: String,
+equipment_required: String
+
+    }
+ ))
+
+    app.post("/view-workout", async (req,res) => {
+
+
+        const work=await Work.find()
+
+        res.json(work)
+    }
+    )
+
+    app.post("/add-workout" , async (req,res) => {
+
+        await Work.create(req.body)
+        res.json({"Status":"Success"})
+
+    }) 
+
+
+
+    const Trainer=mongoose.model("Trainers",new mongoose.Schema(
+
+    {
+
+
+trainer_id: String,
+trainer_name: String,
+age: String,
+gender: String,
+phone_number: String,
+email: String,
+specialization: String,
+experience: String,
+salary: String,
+shift_timing: String
+
+    }
+ ))
+
+    app.post("/view-trainer", async (req,res) => {
+
+
+        const trainer=await Trainer.find()
+
+        res.json(trainer)
+    }
+    )
+
+    app.post("/add-trainer" , async (req,res) => {
+
+        await Trainer.create(req.body)
+        res.json({"Status":"Success"})
+
+    }) 
+
+    app.listen(3000, () => {
+
+        console.log("server started")
+
+
+    })
