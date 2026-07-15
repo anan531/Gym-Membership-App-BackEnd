@@ -117,6 +117,44 @@ app.post("/delete-mem", async (req, res) => {
 });
 
 
+app.post("/update-mem", async (req, res) => {
+
+    try {
+
+        const result = await Mem.updateOne(
+
+            { member_id: req.body.member_id },
+
+            {
+                $set: {
+                    member_name: req.body.member_name,
+                    age: req.body.age,
+                    gender: req.body.gender,
+                    phone_number: req.body.phone_number,
+                    email: req.body.email,
+                    membership_type: req.body.membership_type,
+                    joining_date: req.body.joining_date,
+                    expiry_date: req.body.expiry_date,
+                    locker_number: req.body.locker_number
+                }
+            }
+
+        );
+
+        res.json({
+            Status: "Updated Successfully",
+            result
+        });
+
+    } catch (error) {
+
+        res.json(error);
+
+    }
+
+});
+
+
 
 const Work=mongoose.model("Works",new mongoose.Schema(
 
@@ -205,6 +243,43 @@ app.post("/delete-workout", async (req, res) => {
 
 });
 
+
+app.post("/update-workout", async (req, res) => {
+
+    try {
+
+        const result = await Work.updateOne(
+
+            { workout_id: req.body.workout_id },
+
+            {
+                $set: {
+                    workout_name: req.body.workout_name,
+                    workout_type: req.body.workout_type,
+                    trainer_name: req.body.trainer_name,
+                    duration: req.body.duration,
+                    difficulty_level: req.body.difficulty_level,
+                    target_muscle_group: req.body.target_muscle_group,
+                    calories_burn_estimate: req.body.calories_burn_estimate,
+                    equipment_required: req.body.equipment_required
+                }
+            }
+
+        );
+
+        res.json({
+            Status: "Updated Successfully",
+            result
+        });
+
+    } catch (error) {
+
+        res.json(error);
+
+    }
+
+});
+
     const Trainer=mongoose.model("Trainers",new mongoose.Schema(
 
     {
@@ -284,6 +359,43 @@ app.post("/delete-trainer", async (req, res) => {
         });
 
         res.json(result);
+
+    } catch (error) {
+
+        res.json(error);
+
+    }
+
+});
+
+app.post("/update-trainer", async (req, res) => {
+
+    try {
+
+        const result = await Trainer.updateOne(
+
+            { trainer_id: req.body.trainer_id },
+
+            {
+                $set: {
+                    trainer_name: req.body.trainer_name,
+                    age: req.body.age,
+                    gender: req.body.gender,
+                    phone_number: req.body.phone_number,
+                    email: req.body.email,
+                    specialization: req.body.specialization,
+                    experience: req.body.experience,
+                    salary: req.body.salary,
+                    shift_timing: req.body.shift_timing
+                }
+            }
+
+        );
+
+        res.json({
+            Status: "Updated Successfully",
+            result
+        });
 
     } catch (error) {
 
